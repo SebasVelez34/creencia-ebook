@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" viewport-fit=cover>
+  <title>La Checklist de la Claridad para la Toma de Decisiones Consciente</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../shared.css">
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #FFFFFF;
+      color: #000000;
+      line-height: 1.6;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 20px;
+      padding: 25mm;
+      background-color: #FFFFFF;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      page-break-after: always;
+      position: relative;
+    }
+
+    .cover {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      height: 100%;
+      background: linear-gradient(135deg, #F7F5F3 0%, #FFFFFF 100%);
+    }
+
+    .cover h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 2.8rem;
+      color: #000000;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+      max-width: 80%;
+    }
+
+    .cover .subtitle {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 400;
+      font-size: 1.2rem;
+      color: #AFAFAF;
+      margin-bottom: 3rem;
+      max-width: 70%;
+    }
+
+    .cover .inspiration {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 300;
+      font-size: 1.1rem;
+      color: #000000;
+      font-style: italic;
+      margin-bottom: 4rem;
+      padding: 1.5rem;
+      border-left: 3px solid #E0DDD8;
+      background-color: #F7F5F3;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .cover .author {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #AFAFAF;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: #000000;
+      margin-bottom: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 1.3rem;
+      color: #000000;
+      margin-bottom: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    p {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 400;
+      font-size: 1rem;
+      color: #000000;
+      margin-bottom: 1rem;
+    }
+
+    .instructions {
+      background-color: #F7F5F3;
+      padding: 2rem;
+      border-radius: 8px;
+      border: 1px solid #E0DDD8;
+      margin: 2rem 0;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin: 2rem 0;
+      padding: 1.5rem;
+      background-color: #F7F5F3;
+      border-radius: 8px;
+      border: 1px solid #E0DDD8;
+    }
+
+    .calendar-header {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #AFAFAF;
+      text-align: center;
+      padding: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .calendar-day {
+      aspect-ratio: 1;
+      border: 1px solid #E0DDD8;
+      background-color: #FFFFFF;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .calendar-day:hover {
+      background-color: #F7F5F3;
+      transform: scale(1.05);
+    }
+
+    .journal-section {
+      background-color: #FFFFFF;
+      border: 1px solid #E0DDD8;
+      border-radius: 8px;
+      padding: 2rem;
+      margin: 2rem 0;
+    }
+
+    .journal-field {
+      margin-bottom: 2rem;
+    }
+
+    .journal-field label {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #000000;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .journal-lines {
+      border-bottom: 1px solid #E0DDD8;
+      min-height: 3rem;
+      margin-bottom: 0.5rem;
+      padding: 0.5rem 0;
+    }
+
+    .checklist {
+      background-color: #F7F5F3;
+      border: 1px solid #E0DDD8;
+      border-radius: 8px;
+      padding: 2rem;
+      margin: 2rem 0;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+      padding: 1rem;
+      background-color: #FFFFFF;
+      border-radius: 6px;
+      border: 1px solid #E0DDD8;
+    }
+
+    .checkbox {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #AFAFAF;
+      border-radius: 4px;
+      margin-right: 1rem;
+      margin-top: 0.2rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .checkbox:hover {
+      border-color: #000000;
+      background-color: #F7F5F3;
+    }
+
+    .checkbox.checked {
+      background-color: #000000;
+      border-color: #000000;
+      position: relative;
+    }
+
+    .checkbox.checked::after {
+      content: '✓';
+      color: #FFFFFF;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .checklist-text {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 400;
+      font-size: 1rem;
+      color: #000000;
+      flex: 1;
+    }
+
+    .belief-input {
+      border: none;
+      border-bottom: 1px solid #E0DDD8;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      color: #000000;
+      padding: 0.2rem 0.3rem;
+      outline: none;
+      min-width: 200px;
+      background-color: #FFFFFF;
+    }
+
+    .belief-input::placeholder {
+      color: #AFAFAF;
+    }
+
+    .reminder-box {
+      background-color: #FFFFFF;
+      border: 2px solid #E0DDD8;
+      border-radius: 8px;
+      padding: 2rem;
+      margin: 2rem 0;
+      text-align: center;
+    }
+
+    .reminder-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: #000000;
+      margin-bottom: 1.5rem;
+    }
+
+    .reminder-item {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 300;
+      font-size: 1rem;
+      color: #000000;
+      font-style: italic;
+      margin-bottom: 1rem;
+      padding: 0.5rem;
+    }
+
+    .motivational-quote {
+      text-align: center;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 300;
+      font-size: 1.1rem;
+      color: #AFAFAF;
+      font-style: italic;
+      margin: 2rem 0;
+      padding: 1rem;
+    }
+
+    .notes-section {
+      border: 1px solid #E0DDD8;
+      border-radius: 8px;
+      padding: 2rem;
+      margin: 2rem 0;
+      min-height: 200px;
+      background-color: #F7F5F3;
+    }
+
+    .footer-logo {
+      position: absolute;
+      bottom: 25mm;
+      right: 25mm;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #AFAFAF;
+      letter-spacing: 1px;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 10mm 10mm 12mm 10mm;
+      }
+
+      body {
+        background: white;
+        margin: 0;
+        padding: 0;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .page {
+        box-shadow: none;
+        margin: 0;
+        width: 100%;
+        min-height: auto;
+        page-break-after: always;
+        page-break-before: always;
+        page-break-inside: avoid;
+        position: relative;
+        padding: 10mm 18mm 25mm 18mm;
+      }
+
+      .page:first-child {
+        page-break-before: auto;
+      }
+
+      .page:last-child {
+        page-break-after: auto;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+
+    .icon {
+      display: inline-block;
+      margin-right: 0.5rem;
+      font-size: 1.2rem;
+    }
+
+
+
+    /* Responsive screen overrides (mantiene impresión A4 intacta) */
+    @media screen {
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        padding-top: 56px;
+        /* espacio para el botón Volver fijo */
+      }
+
+      .page {
+        width: auto;
+        max-width: min(900px, 100% - 32px);
+        min-height: auto;
+        margin: 0 auto 20px;
+        padding: clamp(16px, 4vw, 40px);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .calendar-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .calendar-day {
+        aspect-ratio: 1;
+        min-height: 44px;
+        font-size: clamp(0.9rem, 2.2vw, 1rem);
+      }
+
+      .checklist-item {
+        padding: 1rem;
+      }
+
+      .checkbox {
+        width: 22px;
+        height: 22px;
+      }
+
+      .belief-input {
+        width: 100%;
+      }
+    }
+
+    /* Breakpoints pantalla */
+    @media screen and (min-width: 480px) {
+      .calendar-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media screen and (min-width: 768px) {
+      .calendar-grid {
+        grid-template-columns: repeat(7, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="back-link" href="../index.html" aria-label="Volver a Bonos">← Volver</a>
+  <!-- Portada -->
+  <div class="page cover">
+    <h1>La Checklist de la Claridad para la Toma de Decisiones Consciente</h1>
+    <p class="subtitle">Una herramienta diaria para tomar decisiones alineadas con tus nuevas creencias</p>
+    <div class="inspiration">"Cada decisión consciente es un paso hacia tu nueva versión."</div>
+    <div class="author">Brújula Interior</div>
+  </div>
+
+  <!-- Instrucciones -->
+  <div class="page">
+    <h2>📋 Cómo usar esta herramienta</h2>
+
+    <div class="instructions">
+      <p><strong>Bienvenido/a a tu nueva práctica de claridad.</strong></p>
+
+      <p>Esta checklist está diseñada para acompañarte en el proceso de tomar decisiones conscientes y alineadas
+        con tu nueva versión. Úsala como una brújula diaria que te ayude a mantener la dirección correcta.</p>
+
+      <h3>🌅 Rutina sugerida:</h3>
+      <p><strong>Al iniciar el día:</strong> Revisa la checklist de reflexión consciente para preparar tu mente y
+        corazón.</p>
+
+      <p><strong>Durante el día:</strong> Consulta las preguntas clave antes de tomar decisiones importantes.</p>
+
+      <p><strong>Al cerrar el día:</strong> Completa el registro diario y marca tu progreso en el calendario de
+        avance.</p>
+
+      <h3>🖨️ Personalización:</h3>
+      <p><strong>Registro diario:</strong> Puedes duplicar la página del "Registro Diario de Claridad" tantas
+        veces como necesites para imprimirla o llenarla virtualmente cada día del mes.</p>
+
+      <h3>💡 Recuerda:</h3>
+      <p>No se trata de perfección, sino de consciencia. Cada momento de pausa y reflexión es un acto de amor
+        hacia tu crecimiento.</p>
+    </div>
+
+    <div class="motivational-quote">
+      "La claridad no es un destino, es una práctica diaria."
+    </div>
+  </div>
+
+  <!-- Formato 1: Calendario de Avance Diario -->
+  <div class="page">
+    <h2>📅 Calendario de Avance Diario</h2>
+    <h3>Efecto Cadena - "Hoy tomé decisiones alineadas con mi poder"</h3>
+
+    <!-- Controles de navegación del calendario -->
+    <div style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 2rem 0;
+            padding: 1rem;
+            background-color: #F7F5F3;
+            border-radius: 8px;
+            border: 1px solid #E0DDD8;
+        ">
+      <button id="prevMonthBtn" style="
+                background-color: #000000;
+                color: #FFFFFF;
+                border: none;
+                padding: 0.8rem 1.5rem;
+                border-radius: 6px;
+                font-family: 'Montserrat', sans-serif;
+                font-weight: 600;
+                font-size: 0.9rem;
+                cursor: pointer;
+                transition: all 0.2s ease;
+            " onmouseover="this.style.backgroundColor='#333333'" onmouseout="this.style.backgroundColor='#000000'">
+        ← Mes Anterior
+      </button>
+
+      <div id="currentMonthDisplay" style="
+                font-family: 'Montserrat', sans-serif;
+                font-weight: 700;
+                font-size: 1.3rem;
+                color: #000000;
+                text-align: center;
+            ">
+        <!-- Se llenará dinámicamente -->
+      </div>
+
+      <button id="nextMonthBtn" style="
+                background-color: #000000;
+                color: #FFFFFF;
+                border: none;
+                padding: 0.8rem 1.5rem;
+                border-radius: 6px;
+                font-family: 'Montserrat', sans-serif;
+                font-weight: 600;
+                font-size: 0.9rem;
+                cursor: pointer;
+                transition: all 0.2s ease;
+            " onmouseover="this.style.backgroundColor='#333333'" onmouseout="this.style.backgroundColor='#000000'">
+        Mes Siguiente →
+      </button>
+    </div>
+
+    <div id="calendarContainer">
+      <div class="calendar-grid">
+        <div class="calendar-header">Lun</div>
+        <div class="calendar-header">Mar</div>
+        <div class="calendar-header">Mié</div>
+        <div class="calendar-header">Jue</div>
+        <div class="calendar-header">Vie</div>
+        <div class="calendar-header">Sáb</div>
+        <div class="calendar-header">Dom</div>
+
+        <!-- Días del mes -->
+        <div class="calendar-day" onclick="toggleDay(this)">1</div>
+        <div class="calendar-day" onclick="toggleDay(this)">2</div>
+        <div class="calendar-day" onclick="toggleDay(this)">3</div>
+        <div class="calendar-day" onclick="toggleDay(this)">4</div>
+        <div class="calendar-day" onclick="toggleDay(this)">5</div>
+        <div class="calendar-day" onclick="toggleDay(this)">6</div>
+        <div class="calendar-day" onclick="toggleDay(this)">7</div>
+        <div class="calendar-day" onclick="toggleDay(this)">8</div>
+        <div class="calendar-day" onclick="toggleDay(this)">9</div>
+        <div class="calendar-day" onclick="toggleDay(this)">10</div>
+        <div class="calendar-day" onclick="toggleDay(this)">11</div>
+        <div class="calendar-day" onclick="toggleDay(this)">12</div>
+        <div class="calendar-day" onclick="toggleDay(this)">13</div>
+        <div class="calendar-day" onclick="toggleDay(this)">14</div>
+        <div class="calendar-day" onclick="toggleDay(this)">15</div>
+        <div class="calendar-day" onclick="toggleDay(this)">16</div>
+        <div class="calendar-day" onclick="toggleDay(this)">17</div>
+        <div class="calendar-day" onclick="toggleDay(this)">18</div>
+        <div class="calendar-day" onclick="toggleDay(this)">19</div>
+        <div class="calendar-day" onclick="toggleDay(this)">20</div>
+        <div class="calendar-day" onclick="toggleDay(this)">21</div>
+        <div class="calendar-day" onclick="toggleDay(this)">22</div>
+        <div class="calendar-day" onclick="toggleDay(this)">23</div>
+        <div class="calendar-day" onclick="toggleDay(this)">24</div>
+        <div class="calendar-day" onclick="toggleDay(this)">25</div>
+        <div class="calendar-day" onclick="toggleDay(this)">26</div>
+        <div class="calendar-day" onclick="toggleDay(this)">27</div>
+        <div class="calendar-day" onclick="toggleDay(this)">28</div>
+        <div class="calendar-day" onclick="toggleDay(this)">29</div>
+        <div class="calendar-day" onclick="toggleDay(this)">30</div>
+        <div class="calendar-day" onclick="toggleDay(this)">31</div>
+      </div>
+    </div>
+
+    <div class="motivational-quote">
+      "La claridad se construye un día a la vez."
+    </div>
+
+    <p style="text-align: center; color: #AFAFAF; font-size: 0.9rem; margin-top: 2rem;">
+      Haz clic en cada día para marcarlo como completado ✨
+    </p>
+  </div>
+
+  <!-- Formato 2: Registro Diario de Claridad -->
+  <div class="page">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+      <h2>📝 Registro Diario de Claridad</h2>
+      <button id="duplicateDailyBtn" style="
+                background-color: #000000;
+                color: #FFFFFF;
+                border: none;
+                padding: 0.8rem 1.5rem;
+                border-radius: 6px;
+                font-family: 'Montserrat', sans-serif;
+                font-weight: 600;
+                font-size: 0.9rem;
+                cursor: pointer;
+                transition: all 0.2s ease;
+            " onmouseover="this.style.backgroundColor='#333333'" onmouseout="this.style.backgroundColor='#000000'">
+        ➕ Nuevo Día
+      </button>
+    </div>
+
+    <div id="dailyEntriesContainer">
+      <!-- Navegación entre entradas diarias -->
+      <div id="dailyNavigation" style="
+                display: none;
+                background-color: #F7F5F3;
+                padding: 1rem;
+                border-radius: 8px;
+                margin-bottom: 2rem;
+                text-align: center;
+            ">
+        <label for="dailyEntrySelect"
+          style="font-family: 'Montserrat', sans-serif; font-weight: 600; margin-right: 1rem;">Seleccionar
+          día:</label>
+        <select id="dailyEntrySelect" style="
+                    padding: 0.5rem 1rem;
+                    border: 1px solid #E0DDD8;
+                    border-radius: 4px;
+                    font-family: 'Poppins', sans-serif;
+                    background-color: #FFFFFF;
+                    cursor: pointer;
+                " onchange="switchDailyEntry(this.value)">
+        </select>
+      </div>
+
+      <!-- Entrada diaria original -->
+      <div class="daily-entry" data-date="original">
+        <div class="journal-section">
+          <div class="journal-field">
+            <label><span class="icon">💭</span>Hoy me sentí...</label>
+            <div class="journal-lines" contenteditable="true"></div>
+            <div class="journal-lines" contenteditable="true"></div>
+          </div>
+
+          <div class="journal-field">
+            <label><span class="icon">⚡</span>La decisión más importante que tomé fue...</label>
+            <div class="journal-lines" contenteditable="true"></div>
+            <div class="journal-lines" contenteditable="true"></div>
+            <div class="journal-lines" contenteditable="true"></div>
+          </div>
+
+          <div class="journal-field">
+            <label><span class="icon">🌱</span>Qué aprendí de mí al tomarla...</label>
+            <div class="journal-lines" contenteditable="true"></div>
+            <div class="journal-lines" contenteditable="true"></div>
+            <div class="journal-lines" contenteditable="true"></div>
+          </div>
+
+          <div class="journal-field">
+            <label><span class="icon">🎯</span>Acción alineada que haré mañana...</label>
+            <div class="journal-lines" contenteditable="true"></div>
+            <div class="journal-lines" contenteditable="true"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="motivational-quote">
+      "Cada reflexión es una semilla de transformación."
+    </div>
+  </div>
+
+  <!-- Formato 3: Checklist de Reflexión Consciente -->
+  <div class="page">
+    <h2>✅ Checklist de Reflexión Consciente</h2>
+
+    <div id="checklistContainer">
+      <div class="daily-checklist" data-date="original">
+        <div class="checklist">
+          <div class="checklist-item">
+            <div class="checkbox" onclick="toggleCheckbox(this)"></div>
+            <div class="checklist-text">¿Esta decisión está alineada con mi nueva creencia de
+              <input type="text" class="belief-input" placeholder="escribe tu nueva creencia" />
+              ?
+            </div>
+          </div>
+
+          <div class="checklist-item">
+            <div class="checkbox" onclick="toggleCheckbox(this)"></div>
+            <div class="checklist-text">¿Qué haría mi yo renacido en esta situación?</div>
+          </div>
+
+          <div class="checklist-item">
+            <div class="checkbox" onclick="toggleCheckbox(this)"></div>
+            <div class="checklist-text">¿Estoy actuando desde la creencia limitante o desde mi poder?</div>
+          </div>
+
+          <div class="checklist-item">
+            <div class="checkbox" onclick="toggleCheckbox(this)"></div>
+            <div class="checklist-text">¿Qué emoción guía mi decisión?</div>
+          </div>
+
+          <div class="checklist-item">
+            <div class="checkbox" onclick="toggleCheckbox(this)"></div>
+            <div class="checklist-text">¿Qué necesito soltar para decidir con claridad?</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reminder-box">
+      <div class="reminder-title">🧭 Recordatorios para mantenerme en mi poder</div>
+      <div class="reminder-item">"Respira antes de decidir."</div>
+      <div class="reminder-item">"No necesito tener todas las respuestas, solo dar el siguiente paso correcto."
+      </div>
+      <div class="reminder-item">"Mi intuición es mi brújula más confiable."</div>
+    </div>
+  </div>
+
+  <!-- Página de cierre -->
+  <div class="page">
+    <div
+      style="display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; text-align: center;">
+      <div class="inspiration"
+        style="font-size: 2rem; margin-bottom: 3rem; border: none; background: none; padding: 2rem;">
+        "La claridad no se encuentra, se construye."
+      </div>
+
+      <h3>📝 Notas personales</h3>
+      <div id="notesContainer">
+        <div class="daily-notes" data-date="original">
+          <div class="notes-section" contenteditable="true">
+            <p style="color: #AFAFAF; font-style: italic; margin-bottom: 2rem;">
+              Usa este espacio para tus reflexiones, insights y compromisos personales...
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="motivational-quote" style="margin-top: 3rem;">
+        "Cada día consciente es un día más cerca de tu verdadero poder."
+      </div>
+    </div>
+
+    <div class="footer-logo">BRÚJULA INTERIOR</div>
+  </div>
+
+  <!-- Gestión de Datos -->
+  <div class="page">
+    <h2>💾 Gestión de Datos</h2>
+    <p>Exporta tus registros para llevarlos contigo o importa datos de otro dispositivo.</p>
+
+    <div style="display: flex; gap: 2rem; justify-content: center; margin: 3rem 0;">
+      <button id="exportDataBtn" style="
+                background-color: #000000;
+                color: #FFFFFF;
+                border: none;
+                padding: 1rem 2rem;
+                border-radius: 8px;
+                font-family: 'Montserrat', sans-serif;
+                font-weight: 600;
+                font-size: 1rem;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            " onmouseover="this.style.backgroundColor='#333333'" onmouseout="this.style.backgroundColor='#000000'">
+        📥 Exportar Datos
+      </button>
+
+      <button id="importDataBtn" style="
+                background-color: #FFFFFF;
+                color: #000000;
+                border: 2px solid #000000;
+                padding: 1rem 2rem;
+                border-radius: 8px;
+                font-family: 'Montserrat', sans-serif;
+                font-weight: 600;
+                font-size: 1rem;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            " onmouseover="this.style.backgroundColor='#F7F5F3'" onmouseout="this.style.backgroundColor='#FFFFFF'">
+        📤 Importar Datos
+      </button>
+    </div>
+
+    <div class="instructions" style="margin-top: 3rem;">
+      <h3>📋 Instrucciones:</h3>
+      <p><strong>Exportar:</strong> Descarga un archivo con todos tus registros diarios, calendario y checklist.
+        Guárdalo en un lugar seguro.</p>
+      <p><strong>Importar:</strong> Selecciona un archivo de respaldo previamente exportado para restaurar todos
+        tus datos.</p>
+      <p><strong>💡 Tip:</strong> Haz respaldos regulares para no perder tu progreso al cambiar de dispositivo.
+      </p>
+    </div>
+
+    <input type="file" id="importFileInput" accept=".json" style="display: none;">
+  </div>
+
+  <script>
+    // Funciones para manejar localStorage del calendario (actualizado para múltiples meses)
+    function saveCalendarState() {
+      const calendarDays = document.querySelectorAll('.calendar-day');
+      const selectedDays = [];
+
+      calendarDays.forEach((day, index) => {
+        if (day.style.backgroundColor === 'rgb(0, 0, 0)') {
+          selectedDays.push(index + 1); // +1 porque los días empiezan en 1, no en 0
+        }
+      });
+
+      const monthKey = `calendar_${currentCalendarYear}_${currentCalendarMonth + 1}`;
+      localStorage.setItem(monthKey, JSON.stringify(selectedDays));
+    }
+
+    function loadCalendarState() {
+      const monthKey = `calendar_${currentCalendarYear}_${currentCalendarMonth + 1}`;
+      const savedDays = localStorage.getItem(monthKey);
+
+      if (savedDays) {
+        const selectedDays = JSON.parse(savedDays);
+        const calendarDays = document.querySelectorAll('.calendar-day');
+
+        selectedDays.forEach(dayNumber => {
+          const dayElement = calendarDays[dayNumber - 1]; // -1 porque el array empieza en 0
+          if (dayElement) {
+            dayElement.style.backgroundColor = '#000000';
+            dayElement.style.color = '#FFFFFF';
+            dayElement.innerHTML = dayElement.innerHTML.replace(/\d+/, dayNumber) + ' ✨';
+          }
+        });
+      }
+    }
+
+    // Funciones para generar calendario dinámico
+    function generateCalendar(month, year) {
+      const monthNames = [
+        'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+        'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+      ];
+
+      // Actualizar display del mes
+      document.getElementById('currentMonthDisplay').textContent =
+        `${monthNames[month]} ${year}`;
+
+      // Obtener información del mes
+      const firstDay = new Date(year, month, 1);
+      const lastDay = new Date(year, month + 1, 0);
+      const daysInMonth = lastDay.getDate();
+      const startingDayOfWeek = (firstDay.getDay() + 6) % 7; // Convertir domingo=0 a lunes=0
+
+      // Limpiar calendario existente (excepto headers)
+      const calendarGrid = document.querySelector('.calendar-grid');
+      const headers = calendarGrid.querySelectorAll('.calendar-header');
+      calendarGrid.innerHTML = '';
+
+      // Restaurar headers
+      headers.forEach(header => calendarGrid.appendChild(header));
+
+      // Agregar días vacíos al inicio si el mes no empieza en lunes
+      for (let i = 0; i < startingDayOfWeek; i++) {
+        const emptyDay = document.createElement('div');
+        emptyDay.style.aspectRatio = '1';
+        calendarGrid.appendChild(emptyDay);
+      }
+
+      // Agregar días del mes
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dayElement = document.createElement('div');
+        dayElement.className = 'calendar-day';
+        dayElement.textContent = day;
+        dayElement.onclick = () => toggleDay(dayElement);
+        calendarGrid.appendChild(dayElement);
+      }
+    }
+
+    function navigateMonth(direction) {
+      if (direction === 'prev') {
+        currentCalendarMonth--;
+        if (currentCalendarMonth < 0) {
+          currentCalendarMonth = 11;
+          currentCalendarYear--;
+        }
+      } else if (direction === 'next') {
+        currentCalendarMonth++;
+        if (currentCalendarMonth > 11) {
+          currentCalendarMonth = 0;
+          currentCalendarYear++;
+        }
+      }
+
+      // Regenerar calendario
+      generateCalendar(currentCalendarMonth, currentCalendarYear);
+
+      // Cargar días seleccionados para el nuevo mes
+      loadCalendarState();
+    }
+
+    // Funciones para manejar localStorage del journal (actualizado para múltiples entradas)
+    function saveJournalEntries(date = currentDailyEntry) {
+      const journalEntries = {
+        feeling: [],
+        decision: [],
+        learning: [],
+        action: [],
+        notes: ''
+      };
+
+      // Guardar líneas de "Hoy me sentí..."
+      const feelingLines = document.querySelectorAll(`.daily-entry[data-date="${date}"] .journal-field:nth-child(1) .journal-lines`);
+      feelingLines.forEach(line => {
+        journalEntries.feeling.push(line.innerHTML);
+      });
+
+      // Guardar líneas de "La decisión más importante..."
+      const decisionLines = document.querySelectorAll(`.daily-entry[data-date="${date}"] .journal-field:nth-child(2) .journal-lines`);
+      decisionLines.forEach(line => {
+        journalEntries.decision.push(line.innerHTML);
+      });
+
+      // Guardar líneas de "Qué aprendí de mí..."
+      const learningLines = document.querySelectorAll(`.daily-entry[data-date="${date}"] .journal-field:nth-child(3) .journal-lines`);
+      learningLines.forEach(line => {
+        journalEntries.learning.push(line.innerHTML);
+      });
+
+      // Guardar líneas de "Acción alineada..."
+      const actionLines = document.querySelectorAll(`.daily-entry[data-date="${date}"] .journal-field:nth-child(4) .journal-lines`);
+      actionLines.forEach(line => {
+        journalEntries.action.push(line.innerHTML);
+      });
+
+      // Guardar notas personales
+      const notesSection = document.querySelector(`.daily-notes[data-date="${date}"] .notes-section`);
+      if (notesSection) {
+        journalEntries.notes = notesSection.innerHTML;
+      }
+
+      localStorage.setItem(`journalEntries_${date}`, JSON.stringify(journalEntries));
+    }
+
+    function loadJournalEntries(date = currentDailyEntry) {
+      const savedEntries = localStorage.getItem(`journalEntries_${date}`);
+
+      if (savedEntries) {
+        const journalEntries = JSON.parse(savedEntries);
+
+        // Restaurar líneas de "Hoy me sentí..."
+        const feelingLines = document.querySelectorAll(`.daily-entry[data-date="${date}"] .journal-field:nth-child(1) .journal-lines`);
+        feelingLines.forEach((line, index) => {
+          if (journalEntries.feeling[index]) {
+            line.innerHTML = journalEntries.feeling[index];
+          }
+        });
+
+        // Restaurar líneas de "La decisión más importante..."
+        const decisionLines = document.querySelectorAll(`.daily-entry[data-date="${date}"] .journal-field:nth-child(2) .journal-lines`);
+        decisionLines.forEach((line, index) => {
+          if (journalEntries.decision[index]) {
+            line.innerHTML = journalEntries.decision[index];
+          }
+        });
+
+        // Restaurar líneas de "Qué aprendí de mí..."
+        const learningLines = document.querySelectorAll(`.daily-entry[data-date="${date}"] .journal-field:nth-child(3) .journal-lines`);
+        learningLines.forEach((line, index) => {
+          if (journalEntries.learning[index]) {
+            line.innerHTML = journalEntries.learning[index];
+          }
+        });
+
+        // Restaurar líneas de "Acción alineada..."
+        const actionLines = document.querySelectorAll(`.daily-entry[data-date="${date}"] .journal-field:nth-child(4) .journal-lines`);
+        actionLines.forEach((line, index) => {
+          if (journalEntries.action[index]) {
+            line.innerHTML = journalEntries.action[index];
+          }
+        });
+
+        // Restaurar notas personales
+        const notesSection = document.querySelector(`.daily-notes[data-date="${date}"] .notes-section`);
+        if (notesSection && journalEntries.notes) {
+          notesSection.innerHTML = journalEntries.notes;
+        }
+      }
+    }
+
+    // Variables globales para el sistema de entradas diarias
+    let currentDailyEntry = 'original';
+    let dailyEntries = ['original'];
+
+    // Variables globales para el calendario
+    let currentCalendarMonth = new Date().getMonth(); // 0-11
+    let currentCalendarYear = new Date().getFullYear();
+
+    // Función para escanear localStorage y detectar entradas existentes
+    function scanExistingDailyEntries() {
+      const existingEntries = new Set(['original']);
+
+      console.log('🔍 Escaneando localStorage...');
+      console.log('Total de claves en localStorage:', localStorage.length);
+
+      // Escanear todas las claves del localStorage
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        console.log('Clave encontrada:', key);
+
+        // Buscar claves que correspondan a entradas diarias
+        if (key && (key.startsWith('journalEntries_daily_') || key.startsWith('checklistCheckedItems_daily_') || key.startsWith('beliefText_daily_'))) {
+          // Extraer la fecha de la clave
+          const dateKey = key.replace(/^(journalEntries_|checklistCheckedItems_|beliefText_)/, '');
+          console.log('Clave de fecha extraída:', dateKey);
+
+          if (dateKey.startsWith('daily_')) {
+            existingEntries.add(dateKey);
+            console.log('✅ Entrada agregada:', dateKey);
+          }
+        }
+      }
+
+      // Convertir Set a Array y ordenar
+      const entriesArray = Array.from(existingEntries).sort((a, b) => {
+        if (a === 'original') return -1;
+        if (b === 'original') return 1;
+        return a.localeCompare(b);
+      });
+
+      dailyEntries = entriesArray;
+
+
+      console.log('📋 Entradas finales detectadas:', dailyEntries);
+      console.log('📊 Total de entradas:', dailyEntries.length);
+    }
+
+    // Funciones para manejar localStorage del checklist (actualizado para múltiples entradas)
+    function saveChecklistState(date = currentDailyEntry) {
+      const checkboxes = document.querySelectorAll(`.daily-checklist[data-date="${date}"] .checkbox`);
+      const checkedItems = [];
+
+      checkboxes.forEach((checkbox, index) => {
+        if (checkbox.classList.contains('checked')) {
+          checkedItems.push(index);
+        }
+      });
+
+      localStorage.setItem(`checklistCheckedItems_${date}`, JSON.stringify(checkedItems));
+    }
+
+    function loadChecklistState(date = currentDailyEntry) {
+      const savedItems = localStorage.getItem(`checklistCheckedItems_${date}`);
+
+      if (savedItems) {
+        const checkedItems = JSON.parse(savedItems);
+        const checkboxes = document.querySelectorAll(`.daily-checklist[data-date="${date}"] .checkbox`);
+
+        checkedItems.forEach(checkboxIndex => {
+          const checkbox = checkboxes[checkboxIndex];
+          if (checkbox) {
+            checkbox.classList.add('checked');
+          }
+        });
+      }
+    }
+
+    // Guardar/Restaurar la creencia personalizada
+    function saveBeliefState(date = currentDailyEntry) {
+      const input = document.querySelector(`.daily-checklist[data-date="${date}"] .belief-input`);
+      if (input) {
+        localStorage.setItem(`beliefText_${date}`, input.value);
+      }
+    }
+
+    function loadBeliefState(date = currentDailyEntry) {
+      const input = document.querySelector(`.daily-checklist[data-date="${date}"] .belief-input`);
+      if (input) {
+        const saved = localStorage.getItem(`beliefText_${date}`);
+        if (saved !== null) {
+          input.value = saved;
+        }
+      }
+    }
+
+    // Funciones para el sistema de entradas diarias
+    function duplicateDailySections() {
+      // Usar fecha local del navegador en lugar de UTC
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const day = String(now.getDate()).padStart(2, '0');
+      const today = `${year}-${month}-${day}`;
+      const dateKey = `daily_${today}`;
+
+      // Verificar si ya existe una entrada para hoy
+      if (dailyEntries.includes(dateKey)) {
+        alert('Ya existe una entrada para hoy. Usa el selector para cambiar entre días.');
+        return;
+      }
+
+      // Duplicar journal
+      const originalJournal = document.querySelector('.daily-entry[data-date="original"]');
+      const newJournal = originalJournal.cloneNode(true);
+      newJournal.setAttribute('data-date', dateKey);
+      newJournal.style.display = 'none';
+      document.getElementById('dailyEntriesContainer').appendChild(newJournal);
+
+      // Duplicar checklist
+      const originalChecklist = document.querySelector('.daily-checklist[data-date="original"]');
+      const newChecklist = originalChecklist.cloneNode(true);
+      newChecklist.setAttribute('data-date', dateKey);
+      newChecklist.style.display = 'none';
+      document.getElementById('checklistContainer').appendChild(newChecklist);
+      const clonedBeliefInput = newChecklist.querySelector('.belief-input');
+      if (clonedBeliefInput) clonedBeliefInput.value = '';
+      const beliefInput = newChecklist.querySelector('.belief-input');
+      if (beliefInput) beliefInput.value = '';
+
+      // Duplicar notas
+      const originalNotes = document.querySelector('.daily-notes[data-date="original"]');
+      const newNotes = originalNotes.cloneNode(true);
+      newNotes.setAttribute('data-date', dateKey);
+      newNotes.style.display = 'none';
+      document.getElementById('notesContainer').appendChild(newNotes);
+
+      // Agregar a la lista de entradas
+      dailyEntries.push(dateKey);
+
+      // Actualizar selector
+      updateDailyEntrySelector();
+
+      // Mostrar navegación
+      document.getElementById('dailyNavigation').style.display = 'block';
+
+      // Cambiar a la nueva entrada
+      switchDailyEntry(dateKey);
+
+      alert(`Nueva entrada creada para ${today}. ¡Comienza a escribir!`);
+    }
+
+    function switchDailyEntry(dateKey) {
+      // Ocultar todas las entradas
+      document.querySelectorAll('.daily-entry, .daily-checklist, .daily-notes').forEach(entry => {
+        entry.style.display = 'none';
+      });
+
+      // Mostrar la entrada seleccionada
+      document.querySelectorAll(`[data-date="${dateKey}"]`).forEach(entry => {
+        entry.style.display = 'block';
+      });
+
+      currentDailyEntry = dateKey;
+
+      // Cargar datos guardados para esta entrada
+      loadJournalEntries(dateKey);
+      loadChecklistState(dateKey);
+      loadBeliefState(dateKey);
+      // Asegurar listeners activos para inputs y campos editables
+      setupEditingEvents();
+    }
+
+    function updateDailyEntrySelector() {
+      const select = document.getElementById('dailyEntrySelect');
+      select.innerHTML = '';
+
+      dailyEntries.forEach(dateKey => {
+        const option = document.createElement('option');
+        option.value = dateKey;
+
+        if (dateKey === 'original') {
+          option.textContent = 'Entrada Original';
+        } else {
+          const date = dateKey.replace('daily_', '');
+          // Crear fecha usando componentes locales para evitar problemas de zona horaria
+          const [year, month, day] = date.split('-');
+          const localDate = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
+
+          const formattedDate = localDate.toLocaleDateString('es-ES', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone
+          });
+          option.textContent = formattedDate;
+        }
+
+        select.appendChild(option);
+      });
+
+      select.value = currentDailyEntry;
+    }
+
+    function toggleCheckbox(checkbox) {
+      checkbox.classList.toggle('checked');
+
+      // Guardar el estado después de cada cambio
+      saveChecklistState();
+    }
+
+    function toggleDay(day) {
+      if (day.style.backgroundColor === 'rgb(0, 0, 0)') {
+        day.style.backgroundColor = '#FFFFFF';
+        day.style.color = '#000000';
+        day.innerHTML = day.innerHTML.replace(' ✨', '');
+      } else {
+        day.style.backgroundColor = '#000000';
+        day.style.color = '#FFFFFF';
+        day.innerHTML += ' ✨';
+      }
+
+      // Guardar el estado después de cada cambio
+      saveCalendarState();
+    }
+
+    // Función para configurar eventos de edición
+    function setupEditingEvents() {
+      // Hacer que las líneas del journal sean editables
+      const editableLines = document.querySelectorAll('.journal-lines');
+      editableLines.forEach(line => {
+        // Remover listeners previos si existen
+        line.removeEventListener('focus', handleJournalFocus);
+        line.removeEventListener('blur', handleJournalBlur);
+        line.removeEventListener('input', handleJournalInput);
+
+        // Agregar nuevos listeners
+        line.addEventListener('focus', handleJournalFocus);
+        line.addEventListener('blur', handleJournalBlur);
+        line.addEventListener('input', handleJournalInput);
+      });
+
+      // Auto-guardar para las notas personales
+      const notesSections = document.querySelectorAll('.notes-section');
+      notesSections.forEach(notesSection => {
+        // Remover listeners previos si existen
+        notesSection.removeEventListener('focus', handleNotesFocus);
+        notesSection.removeEventListener('blur', handleNotesBlur);
+        notesSection.removeEventListener('input', handleNotesInput);
+
+        notesSection.addEventListener('focus', handleNotesFocus);
+        notesSection.addEventListener('blur', handleNotesBlur);
+        notesSection.addEventListener('input', handleNotesInput);
+      });
+      // Auto-guardar para la creencia personalizada
+      const beliefInputs = document.querySelectorAll('.belief-input');
+      beliefInputs.forEach(input => {
+        input.removeEventListener('input', handleBeliefInput);
+        input.addEventListener('input', handleBeliefInput);
+      });
+    }
+
+    // Handlers para eventos de edición
+    function handleJournalFocus() {
+      this.style.backgroundColor = '#F7F5F3';
+    }
+
+    function handleJournalBlur() {
+      this.style.backgroundColor = 'transparent';
+    }
+
+    function handleJournalInput() {
+      saveJournalEntries(currentDailyEntry);
+    }
+
+    function handleNotesFocus() {
+      this.style.backgroundColor = '#F7F5F3';
+    }
+
+    function handleNotesBlur() {
+      this.style.backgroundColor = 'transparent';
+    }
+
+    function handleNotesInput() {
+      saveJournalEntries(currentDailyEntry);
+    }
+
+    function handleBeliefInput() {
+      saveBeliefState(currentDailyEntry);
+    }
+
+    // Funciones para exportar e importar datos
+    function exportAllData() {
+      try {
+        // Recopilar todos los datos del localStorage
+        const allData = {
+          currentCalendarMonth: currentCalendarMonth,
+          currentCalendarYear: currentCalendarYear,
+          dailyEntries: dailyEntries,
+          currentDailyEntry: currentDailyEntry,
+          exportDate: new Date().toISOString(),
+          version: '1.0'
+        };
+
+        // Agregar todos los datos del calendario (múltiples meses)
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (key && key.startsWith('calendar_')) {
+            allData[key] = localStorage.getItem(key);
+          }
+        }
+
+        // Agregar todos los registros diarios
+        dailyEntries.forEach(dateKey => {
+          const journalKey = `journalEntries_${dateKey}`;
+          const checklistKey = `checklistCheckedItems_${dateKey}`;
+          const beliefKey = `beliefText_${dateKey}`;
+          allData[journalKey] = localStorage.getItem(journalKey);
+          allData[checklistKey] = localStorage.getItem(checklistKey);
+          allData[beliefKey] = localStorage.getItem(beliefKey);
+        });
+
+        // Crear y descargar archivo
+        const dataStr = JSON.stringify(allData, null, 2);
+        const dataBlob = new Blob([dataStr], { type: 'application/json' });
+
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(dataBlob);
+        link.download = `brujula_interior_backup_${new Date().toISOString().split('T')[0]}.json`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        alert('✅ Datos exportados exitosamente. El archivo se ha descargado.');
+      } catch (error) {
+        console.error('Error al exportar datos:', error);
+        alert('❌ Error al exportar los datos. Intenta nuevamente.');
+      }
+    }
+
+    function importAllData() {
+      const fileInput = document.getElementById('importFileInput');
+      fileInput.click();
+    }
+
+    function handleFileImport(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const importedData = JSON.parse(e.target.result);
+
+          // Verificar que sea un archivo válido
+          if (!importedData.version || !importedData.dailyEntries) {
+            alert('❌ Este no es un archivo de respaldo válido de Brújula Interior.');
+            return;
+          }
+
+          // Confirmar importación
+          const confirmImport = confirm(
+            `⚠️ Esta acción reemplazará todos tus datos actuales con los datos del archivo.\n\n` +
+            `Archivo creado: ${new Date(importedData.exportDate).toLocaleString('es-ES')}\n\n` +
+            `¿Estás seguro de que quieres continuar?`
+          );
+
+          if (!confirmImport) return;
+
+          // Limpiar localStorage actual
+          localStorage.clear();
+
+          // Importar todos los datos
+          Object.keys(importedData).forEach(key => {
+            if (key !== 'dailyEntries' && key !== 'currentDailyEntry' && key !== 'exportDate' && key !== 'version') {
+              if (importedData[key] !== null) {
+                localStorage.setItem(key, importedData[key]);
+              }
+            }
+          });
+
+          // Restaurar variables globales
+          dailyEntries = importedData.dailyEntries || ['original'];
+          currentDailyEntry = importedData.currentDailyEntry || 'original';
+          currentCalendarMonth = importedData.currentCalendarMonth !== undefined ? importedData.currentCalendarMonth : new Date().getMonth();
+          currentCalendarYear = importedData.currentCalendarYear || new Date().getFullYear();
+
+          // Limpiar contenedores
+          document.getElementById('dailyEntriesContainer').innerHTML = '';
+          document.getElementById('checklistContainer').innerHTML = '';
+          document.getElementById('notesContainer').innerHTML = '';
+
+          // Recrear entradas diarias
+          recreateDailyEntries();
+
+          // Recargar datos
+          generateCalendar(currentCalendarMonth, currentCalendarYear);
+          loadCalendarState();
+          loadJournalEntries(currentDailyEntry);
+          loadChecklistState(currentDailyEntry);
+          loadBeliefState(currentDailyEntry);
+          setupEditingEvents();
+
+          alert('✅ Datos importados exitosamente. La página se ha actualizado con tus datos.');
+        } catch (error) {
+          console.error('Error al importar datos:', error);
+          alert('❌ Error al importar los datos. El archivo puede estar corrupto.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function recreateDailyEntries() {
+      console.log('🏗️ Iniciando recreación de entradas diarias...');
+      console.log('📋 Entradas a recrear:', dailyEntries);
+
+      const originalJournal = document.querySelector('.daily-entry[data-date="original"]');
+      const originalChecklist = document.querySelector('.daily-checklist[data-date="original"]');
+      const originalNotes = document.querySelector('.daily-notes[data-date="original"]');
+
+      console.log('🔍 Elementos originales encontrados:');
+      console.log('- Journal:', !!originalJournal);
+      console.log('- Checklist:', !!originalChecklist);
+      console.log('- Notes:', !!originalNotes);
+
+      if (!originalJournal || !originalChecklist || !originalNotes) {
+        alert('❌ Error: No se encontraron las entradas originales. Recarga la página.');
+        return;
+      }
+
+      // Limpiar entradas duplicadas existentes para evitar duplicados
+      const existingJournals = document.querySelectorAll('.daily-entry[data-date]:not([data-date="original"])');
+      const existingChecklists = document.querySelectorAll('.daily-checklist[data-date]:not([data-date="original"])');
+      const existingNotes = document.querySelectorAll('.daily-notes[data-date]:not([data-date="original"])');
+
+      console.log('🧹 Limpiando entradas existentes:');
+      console.log('- Journals a eliminar:', existingJournals.length);
+      console.log('- Checklists a eliminar:', existingChecklists.length);
+      console.log('- Notes a eliminar:', existingNotes.length);
+
+      existingJournals.forEach(el => el.remove());
+      existingChecklists.forEach(el => el.remove());
+      existingNotes.forEach(el => el.remove());
+
+      // Recrear entradas duplicadas
+      let recreatedCount = 0;
+      dailyEntries.forEach(dateKey => {
+        if (dateKey !== 'original') {
+          console.log('🔄 Recreando entrada:', dateKey);
+
+          // Duplicar journal
+          const newJournal = originalJournal.cloneNode(true);
+          newJournal.setAttribute('data-date', dateKey);
+          newJournal.style.display = 'none';
+          document.getElementById('dailyEntriesContainer').appendChild(newJournal);
+
+          // Duplicar checklist
+          const newChecklist = originalChecklist.cloneNode(true);
+          newChecklist.setAttribute('data-date', dateKey);
+          newChecklist.style.display = 'none';
+          document.getElementById('checklistContainer').appendChild(newChecklist);
+          const clonedBeliefInput = newChecklist.querySelector('.belief-input');
+          if (clonedBeliefInput) clonedBeliefInput.value = '';
+
+          // Duplicar notas
+          const newNotes = originalNotes.cloneNode(true);
+          newNotes.setAttribute('data-date', dateKey);
+          newNotes.style.display = 'none';
+          document.getElementById('notesContainer').appendChild(newNotes);
+
+          recreatedCount++;
+        }
+      });
+
+      console.log('✅ Entradas recreadas:', recreatedCount);
+
+      // Actualizar selector
+      updateDailyEntrySelector();
+
+      // Mostrar navegación si hay múltiples entradas
+      if (dailyEntries.length > 1) {
+        console.log('📱 Mostrando navegación (múltiples entradas)');
+        document.getElementById('dailyNavigation').style.display = 'block';
+      } else {
+        console.log('📱 Ocultando navegación (una sola entrada)');
+        document.getElementById('dailyNavigation').style.display = 'none';
+      }
+    }
+
+    // Inicialización cuando se carga la página
+    document.addEventListener('DOMContentLoaded', function () {
+      // PRIMERO: Escanear entradas existentes en localStorage
+      scanExistingDailyEntries();
+
+      // SEGUNDO: Recrear entradas diarias (siempre ejecutar para asegurar estructura completa)
+      recreateDailyEntries();
+
+      // TERCERO: Generar calendario inicial
+      generateCalendar(currentCalendarMonth, currentCalendarYear);
+
+      // CUARTO: Restaurar días seleccionados del calendario
+      loadCalendarState();
+
+      // CUARTO: Restaurar entradas del journal (entrada actual)
+      loadJournalEntries(currentDailyEntry);
+
+      // QUINTO: Restaurar estado del checklist (entrada actual)
+      loadChecklistState(currentDailyEntry);
+
+      // QUINTO y medio: Restaurar creencia personalizada (entrada actual)
+      loadBeliefState(currentDailyEntry);
+      // SEXTO: Configurar eventos de edición
+      setupEditingEvents();
+
+      // SÉPTIMO: Conectar botón de duplicar
+      const duplicateBtn = document.getElementById('duplicateDailyBtn');
+      if (duplicateBtn) {
+        duplicateBtn.addEventListener('click', duplicateDailySections);
+      }
+
+      // OCTAVO: Conectar botones de navegación del calendario
+      const prevMonthBtn = document.getElementById('prevMonthBtn');
+      const nextMonthBtn = document.getElementById('nextMonthBtn');
+
+      if (prevMonthBtn) {
+        prevMonthBtn.addEventListener('click', () => navigateMonth('prev'));
+      }
+
+      if (nextMonthBtn) {
+        nextMonthBtn.addEventListener('click', () => navigateMonth('next'));
+      }
+
+      // NOVENO: Conectar botones de exportar e importar
+      const exportBtn = document.getElementById('exportDataBtn');
+      const importBtn = document.getElementById('importDataBtn');
+      const fileInput = document.getElementById('importFileInput');
+
+      if (exportBtn) {
+        exportBtn.addEventListener('click', exportAllData);
+      }
+
+      if (importBtn) {
+        importBtn.addEventListener('click', importAllData);
+      }
+
+      if (fileInput) {
+        fileInput.addEventListener('change', handleFileImport);
+      }
+    });
+  </script>
+  <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'98a0c513e5c2ae73',t:'MTc1OTcwNzY4Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>

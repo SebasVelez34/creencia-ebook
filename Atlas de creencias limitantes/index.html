@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" viewport-fit=cover>
+    <title>Atlas de Creencias Limitantes - Brújula Interior</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../shared.css">
+
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background: #FFFFFF;
+            color: #000000;
+        }
+
+        .page {
+            max-width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            padding: 60px;
+            background: #FFFFFF;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            page-break-after: always;
+        }
+
+        .cover {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 80vh;
+            background: #F7F5F3;
+            border-radius: 8px;
+            padding: 80px 60px;
+        }
+
+        .main-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 3.5em;
+            color: #000000;
+            margin-bottom: 30px;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 2em;
+            color: #AFAFAF;
+            margin-bottom: 60px;
+            letter-spacing: -0.01em;
+        }
+
+        .quote {
+            font-family: 'Poppins', sans-serif;
+            font-style: italic;
+            font-size: 1.3em;
+            color: #AFAFAF;
+            margin: 60px 0;
+            padding: 30px;
+            border-left: 3px solid #E0DDD8;
+            background: rgba(224, 221, 216, 0.1);
+            line-height: 1.5;
+        }
+
+        .author {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1.4em;
+            color: #000000;
+            margin-top: 80px;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 2.8em;
+            color: #000000;
+            margin: 60px 0 40px 0;
+            text-align: center;
+            letter-spacing: -0.02em;
+        }
+
+        .pillar-header {
+            background: #F7F5F3;
+            padding: 40px;
+            border-radius: 8px;
+            margin: 50px 0 40px 0;
+            text-align: center;
+            border: 1px solid #E0DDD8;
+        }
+
+        .pillar-emoji {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .pillar-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 2em;
+            color: #000000;
+            margin: 0;
+            letter-spacing: -0.01em;
+        }
+
+        .beliefs-container {
+            background: #FFFFFF;
+            border: 1px solid #E0DDD8;
+            border-radius: 8px;
+            padding: 40px;
+            margin: 30px 0;
+        }
+
+        .belief-item {
+            display: flex;
+            align-items: flex-start;
+            margin: 20px 0;
+            padding: 15px 0;
+            border-bottom: 1px solid #F7F5F3;
+        }
+
+        .belief-item:last-child {
+            border-bottom: none;
+        }
+
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #E0DDD8;
+            border-radius: 3px;
+            margin-right: 20px;
+            margin-top: 3px;
+            cursor: pointer;
+            position: relative;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .checkbox:hover {
+            border-color: #AFAFAF;
+        }
+
+        .checkbox.checked {
+            background: #000000;
+            border-color: #000000;
+        }
+
+        .checkbox.checked::after {
+            content: '✓';
+            position: absolute;
+            top: -1px;
+            left: 3px;
+            color: #FFFFFF;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .belief-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1em;
+            color: #000000;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .new-belief-section {
+            background: #F7F5F3;
+            border: 2px dashed #E0DDD8;
+            border-radius: 8px;
+            padding: 40px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .new-belief-label {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: #AFAFAF;
+            margin-bottom: 20px;
+            display: block;
+            font-size: 1.1em;
+        }
+
+        .new-belief-input {
+            width: 100%;
+            border: none;
+            border-bottom: 2px solid #E0DDD8;
+            background: transparent;
+            padding: 15px 0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2em;
+            color: #000000;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .new-belief-input:focus {
+            border-bottom-color: #AFAFAF;
+        }
+
+        .instructions {
+            background: #F7F5F3;
+            border-left: 4px solid #E0DDD8;
+            padding: 40px;
+            margin: 40px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .instructions h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: #000000;
+            margin-top: 0;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+        }
+
+        .instructions p {
+            font-family: 'Poppins', sans-serif;
+            color: #000000;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+
+        .instructions ul {
+            font-family: 'Poppins', sans-serif;
+            color: #000000;
+            font-size: 1.1em;
+            padding-left: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 10px;
+        }
+
+        .closing {
+            text-align: center;
+            padding: 60px;
+            background: #F7F5F3;
+            border-radius: 8px;
+            margin: 60px 0;
+            border: 1px solid #E0DDD8;
+        }
+
+        .closing-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.4em;
+            color: #000000;
+            margin-bottom: 40px;
+        }
+
+        /* Responsive screen overrides (mantiene impresión A4 intacta) */
+        @media screen {
+            body {
+                background: var(--bg);
+                color: var(--ink);
+                padding-top: 56px;
+                /* espacio para el botón Volver fijo */
+            }
+
+            .page {
+                width: auto;
+                max-width: min(900px, 100% - 32px);
+                min-height: auto;
+                margin: 0 auto 20px;
+                padding: clamp(16px, 4vw, 40px);
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            }
+
+            .beliefs-container {
+                padding: clamp(16px, 3.5vw, 40px);
+            }
+
+            .belief-item {
+                padding: 12px 0;
+            }
+
+            .checkbox {
+                width: 22px;
+                height: 22px;
+            }
+
+            .new-belief-section {
+                padding: clamp(16px, 3.5vw, 40px);
+            }
+
+            .new-belief-input {
+                width: 100%;
+                font-size: clamp(1rem, 2.5vw, 1.2rem);
+            }
+
+            .notes-section {
+                padding: clamp(16px, 3.5vw, 40px);
+            }
+        }
+
+        /* Back link (consistente) */
+        .back-link {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            z-index: 9999;
+            display: inline-block;
+            padding: 8px 12px;
+            border: 1px solid #E0DDD8;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.98);
+            color: #000;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: transform .15s ease, box-shadow .15s ease;
+        }
+
+        .back-link:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        @media print {
+            .back-link {
+                display: none;
+            }
+        }
+
+        @media screen {
+            .main-title {
+                font-size: clamp(2rem, 6vw, 3.5em);
+            }
+
+            .section-title {
+                font-size: clamp(1.6rem, 5vw, 2.8em);
+            }
+
+            .subtitle {
+                font-size: clamp(1.2rem, 4.5vw, 2em);
+            }
+        }
+
+        @media print {
+            @page {
+                size: A4;
+                margin: 10mm 10mm 12mm 10mm;
+            }
+
+            body {
+                background: white;
+                margin: 0;
+                padding: 0;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .page {
+                box-shadow: none;
+                margin: 0;
+                width: 100%;
+                min-height: auto;
+                page-break-after: always;
+                page-break-before: always;
+                page-break-inside: avoid;
+                position: relative;
+                padding: 10mm 18mm 25mm 18mm;
+            }
+
+            .page:first-child {
+                page-break-before: auto;
+            }
+
+            .page:last-child {
+                page-break-after: auto;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a class="back-link" href="../index.html" aria-label="Volver a Bonos">← Volver</a>
+    <!-- Portada -->
+    <div class="page">
+        <div class="cover">
+            <h1 class="main-title">Atlas de Creencias Limitantes</h1>
+            <h2 class="subtitle">Los Pilares de tu Vida</h2>
+            <div class="quote">
+                "El primer paso para transformar tu vida es reconocer las creencias que te limitan."
+            </div>
+            <div class="author">Brújula Interior</div>
+        </div>
+    </div>
+
+    <!-- Instrucciones -->
+    <div class="page">
+        <div class="instructions">
+            <h3>Cómo usar este Atlas</h3>
+            <p>Este workbook está diseñado para ayudarte a identificar y transformar las creencias limitantes que pueden
+                estar frenando tu crecimiento personal. Cada sección representa un pilar fundamental de la vida humana.
+            </p>
+
+            <p><strong>Instrucciones:</strong></p>
+            <ul>
+                <li>Lee cada creencia limitante con honestidad y reflexión</li>
+                <li>Marca con ✓ aquellas que resuenen contigo o que reconozcas en tu vida</li>
+                <li>No te juzgues; reconocer es el primer paso hacia la transformación</li>
+                <li>Al final de cada sección, escribe una nueva creencia empoderada</li>
+                <li>Tómate tu tiempo y regresa a este atlas cuando lo necesites</li>
+            </ul>
+
+            <p><em>Recuerda: Las creencias no son verdades absolutas, son patrones de pensamiento que puedes elegir
+                    cambiar.</em></p>
+        </div>
+    </div>
+
+    <!-- Pilar 1: Amor y pareja -->
+    <div class="page">
+        <div class="pillar-header">
+            <span class="pillar-emoji">❤️</span>
+            <h2 class="pillar-title">Amor y Pareja</h2>
+        </div>
+
+        <div class="beliefs-container">
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No merezco ser amado/a tal como soy</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">El amor verdadero no existe</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Siempre termino lastimando a las personas que amo</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Tengo que cambiar para que alguien me ame</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Las relaciones siempre terminan mal</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No soy lo suficientemente atractivo/a</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">El amor requiere sacrificar mi identidad</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Todos me van a abandonar eventualmente</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo confiar en nadie completamente</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Estoy destinado/a a estar solo/a</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">El amor es solo una ilusión temporal</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Tengo que ser perfecto/a para mantener una relación</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Los celos son una muestra de amor</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo ser feliz sin una pareja</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">El amor duele más de lo que sana</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Tengo que complacer siempre a mi pareja</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Las personas buenas no se interesan en mí</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">El conflicto significa que la relación está condenada</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No sé cómo amar de manera saludable</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Mi pasado me impide tener una relación sana</div>
+            </div>
+        </div>
+
+        <div class="new-belief-section">
+            <label class="new-belief-label">Nueva creencia que quiero integrar aquí:</label>
+            <input type="text" class="new-belief-input" placeholder="Escribe tu nueva creencia empoderada...">
+        </div>
+    </div>
+
+    <!-- Pilar 2: Dinero y abundancia -->
+    <div class="page">
+        <div class="pillar-header">
+            <span class="pillar-emoji">💸</span>
+            <h2 class="pillar-title">Dinero y Abundancia</h2>
+        </div>
+
+        <div class="beliefs-container">
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">El dinero es la raíz de todos los males</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No merezco ser próspero/a</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Los ricos son personas malas o corruptas</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Nunca tendré suficiente dinero</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Tener dinero me convertiría en una mala persona</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">El dinero no crece en los árboles</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Tengo que trabajar muy duro para ganar dinero</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No soy bueno/a con el dinero</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">La abundancia es solo para otros, no para mí</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Si tengo más, otros tendrán menos</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">El dinero cambia a las personas para mal</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo ganar dinero haciendo lo que amo</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Siempre estaré en deudas</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">El dinero trae problemas</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No tengo lo que se necesita para ser exitoso/a</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">La gente me juzgará si tengo dinero</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Es egoísta querer más dinero</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">El dinero no puede comprar la felicidad</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Vengo de una familia pobre, así es mi destino</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No sé cómo manejar grandes cantidades de dinero</div>
+            </div>
+        </div>
+
+        <div class="new-belief-section">
+            <label class="new-belief-label">Nueva creencia que quiero integrar aquí:</label>
+            <input type="text" class="new-belief-input" placeholder="Escribe tu nueva creencia empoderada...">
+        </div>
+    </div>
+
+    <!-- Pilar 3: Salud y cuerpo -->
+    <div class="page">
+        <div class="pillar-header">
+            <span class="pillar-emoji">🍎</span>
+            <h2 class="pillar-title">Salud y Cuerpo</h2>
+        </div>
+
+        <div class="beliefs-container">
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Mi cuerpo siempre me traiciona</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No tengo fuerza de voluntad para estar saludable</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Estoy destinado/a a enfermarme como mi familia</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Mi cuerpo no es lo suficientemente bueno</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Es demasiado tarde para cambiar mis hábitos</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Comer saludable es aburrido y caro</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No tengo tiempo para cuidar mi salud</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">El ejercicio es un castigo</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Mi metabolismo es muy lento</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Nunca podré tener el cuerpo que quiero</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">La edad me impide estar en forma</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Siempre he sido así, no puedo cambiar</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Mi cuerpo no responde a los tratamientos</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Estar saludable requiere demasiado esfuerzo</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No merezco sentirme bien en mi cuerpo</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Los problemas de salud son inevitables</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Mi cuerpo es mi enemigo</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo confiar en las señales de mi cuerpo</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Cuidar mi apariencia es vanidad</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Mi valor no depende de cómo me veo</div>
+            </div>
+        </div>
+
+        <div class="new-belief-section">
+            <label class="new-belief-label">Nueva creencia que quiero integrar aquí:</label>
+            <input type="text" class="new-belief-input" placeholder="Escribe tu nueva creencia empoderada...">
+        </div>
+    </div>
+
+    <!-- Pilar 4: Trabajo y propósito -->
+    <div class="page">
+        <div class="pillar-header">
+            <span class="pillar-emoji">💼</span>
+            <h2 class="pillar-title">Trabajo y Propósito</h2>
+        </div>
+
+        <div class="beliefs-container">
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No tengo talentos especiales</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">El trabajo debe ser sufrimiento</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No merezco un trabajo que me guste</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Soy fácilmente reemplazable</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No tengo lo necesario para ser líder</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Mi propósito de vida no existe</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Es demasiado tarde para cambiar de carrera</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No soy lo suficientemente inteligente</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">El éxito es solo para otros</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Siempre cometo errores importantes</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo confiar en mis decisiones profesionales</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Tengo que elegir entre pasión y estabilidad</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No tengo la educación correcta</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">El fracaso me define</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo destacar en nada</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Mi trabajo no hace diferencia en el mundo</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Tengo que trabajar el doble para obtener la mitad</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No merezco reconocimiento por mi trabajo</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Siempre habrá alguien mejor que yo</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo equilibrar trabajo y vida personal</div>
+            </div>
+        </div>
+
+        <div class="new-belief-section">
+            <label class="new-belief-label">Nueva creencia que quiero integrar aquí:</label>
+            <input type="text" class="new-belief-input" placeholder="Escribe tu nueva creencia empoderada...">
+        </div>
+    </div>
+
+    <!-- Pilar 5: Relaciones y amigos -->
+    <div class="page">
+        <div class="pillar-header">
+            <span class="pillar-emoji">👥</span>
+            <h2 class="pillar-title">Relaciones y Amigos</h2>
+        </div>
+
+        <div class="beliefs-container">
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No soy interesante para otras personas</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Las amistades verdaderas no existen</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Siempre termino siendo traicionado/a</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No sé cómo hacer amigos</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">La gente solo se acerca a mí cuando necesita algo</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Soy demasiado raro/a para encajar</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo confiar en nadie completamente</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Siempre digo lo incorrecto en las conversaciones</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Las personas me juzgan constantemente</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Es mejor estar solo/a que mal acompañado/a</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No merezco tener buenos amigos</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Siempre soy el/la que da más en las relaciones</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">La gente se cansa de mí eventualmente</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No sé poner límites saludables</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Tengo que complacer a todos para ser aceptado/a</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Los conflictos destruyen las relaciones</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo ser yo mismo/a con otros</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Siempre termino siendo el/la excluido/a</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Las personas exitosas no querrán ser mis amigas</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No tengo nada valioso que ofrecer a otros</div>
+            </div>
+        </div>
+
+        <div class="new-belief-section">
+            <label class="new-belief-label">Nueva creencia que quiero integrar aquí:</label>
+            <input type="text" class="new-belief-input" placeholder="Escribe tu nueva creencia empoderada...">
+        </div>
+    </div>
+
+    <!-- Pilar 6: Familia -->
+    <div class="page">
+        <div class="pillar-header">
+            <span class="pillar-emoji">🏠</span>
+            <h2 class="pillar-title">Familia</h2>
+        </div>
+
+        <div class="beliefs-container">
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Mi familia nunca me entenderá</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Estoy destinado/a a repetir los patrones familiares</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo decepcionar a mi familia</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Soy la oveja negra de la familia</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Tengo que cuidar de todos antes que de mí</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Mi familia me limita y me frena</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No merezco más de lo que tuvieron mis padres</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Los problemas familiares son mi culpa</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo poner límites con mi familia</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Mi familia no me apoya en mis sueños</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Tengo que elegir entre mi familia y mi felicidad</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo cambiar la dinámica familiar</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Siempre seré visto/a como el/la niño/a de la familia</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Mi familia me juzga constantemente</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo ser auténtico/a con mi familia</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Los secretos familiares me definen</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Tengo que mantener la paz familiar a toda costa</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Mi familia no celebra mis logros</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Estoy atrapado/a en mi rol familiar</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo superar mi historia familiar</div>
+            </div>
+        </div>
+
+        <div class="new-belief-section">
+            <label class="new-belief-label">Nueva creencia que quiero integrar aquí:</label>
+            <input type="text" class="new-belief-input" placeholder="Escribe tu nueva creencia empoderada...">
+        </div>
+    </div>
+
+    <!-- Pilar 7: Soledad y autovaloración -->
+    <div class="page">
+        <div class="pillar-header">
+            <span class="pillar-emoji">🌙</span>
+            <h2 class="pillar-title">Soledad y Autovaloración</h2>
+        </div>
+
+        <div class="beliefs-container">
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No soy suficiente tal como soy</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">La soledad es mi estado natural</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No merezco amor propio</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Siempre seré un fracaso</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Mi valor depende de la aprobación de otros</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo estar solo/a sin sentirme mal</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Soy mi peor enemigo/a</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No tengo nada especial que ofrecer al mundo</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Cuidarme a mí mismo/a es egoísta</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo confiar en mis propias decisiones</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Siempre cometo los mismos errores</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No merezco momentos de felicidad</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Mi voz interior siempre es negativa</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo cambiar quien soy</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Estar solo/a significa que algo está mal conmigo</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No tengo derecho a pedir lo que necesito</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Mi pasado define mi futuro</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo perdonarme mis errores</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Siempre necesito la validación de otros</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No soy digno/a de respeto</div>
+            </div>
+        </div>
+
+        <div class="new-belief-section">
+            <label class="new-belief-label">Nueva creencia que quiero integrar aquí:</label>
+            <input type="text" class="new-belief-input" placeholder="Escribe tu nueva creencia empoderada...">
+        </div>
+    </div>
+
+    <!-- Pilar 8: Sexualidad -->
+    <div class="page">
+        <div class="pillar-header">
+            <span class="pillar-emoji">♾️</span>
+            <h2 class="pillar-title">Sexualidad</h2>
+        </div>
+
+        <div class="beliefs-container">
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Mi sexualidad es algo de lo que debo avergonzarme</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No soy atractivo/a sexualmente</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">El sexo es sucio o pecaminoso</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No merezco placer sexual</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Mi cuerpo no es deseable</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo expresar mis deseos sexuales</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">El sexo es solo para complacer a mi pareja</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No sé cómo ser sensual</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Mi pasado sexual me define negativamente</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo hablar abiertamente sobre sexo</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Mi orientación sexual está mal</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">El placer sexual es egoísta</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo ser vulnerable sexualmente</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Mi rendimiento sexual nunca es suficiente</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">El sexo pierde importancia con la edad</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo disfrutar del sexo completamente</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Mi sexualidad debe ser como la de otros</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No tengo derecho a decir no</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">El sexo debe ser perfecto siempre</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo explorar mi sexualidad libremente</div>
+            </div>
+        </div>
+
+        <div class="new-belief-section">
+            <label class="new-belief-label">Nueva creencia que quiero integrar aquí:</label>
+            <input type="text" class="new-belief-input" placeholder="Escribe tu nueva creencia empoderada...">
+        </div>
+    </div>
+
+    <!-- Pilar 9: Espiritualidad y propósito superior -->
+    <div class="page">
+        <div class="pillar-header">
+            <span class="pillar-emoji">✨</span>
+            <h2 class="pillar-title">Espiritualidad y Propósito Superior</h2>
+        </div>
+
+        <div class="beliefs-container">
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No tengo conexión espiritual</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Mi vida no tiene un propósito mayor</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No soy lo suficientemente espiritual</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Dios o el universo me ha abandonado</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No merezco guía espiritual</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">La espiritualidad es para personas especiales</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo confiar en mi intuición</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Mi propósito es demasiado pequeño para importar</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No tengo dones espirituales</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">La vida es solo sufrimiento sin sentido</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo hacer una diferencia en el mundo</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Mi fe no es lo suficientemente fuerte</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No entiendo las señales del universo</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Estoy desconectado/a de mi alma</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo acceder a mi sabiduría interior</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Mi camino espiritual está equivocado</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No merezco milagros en mi vida</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">La abundancia espiritual no es para mí</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo sanar mis heridas del alma</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Mi misión de vida es imposible de encontrar</div>
+            </div>
+        </div>
+
+        <div class="new-belief-section">
+            <label class="new-belief-label">Nueva creencia que quiero integrar aquí:</label>
+            <input type="text" class="new-belief-input" placeholder="Escribe tu nueva creencia empoderada...">
+        </div>
+    </div>
+
+    <!-- Pilar 10: Tiempo y productividad -->
+    <div class="page">
+        <div class="pillar-header">
+            <span class="pillar-emoji">⏰</span>
+            <h2 class="pillar-title">Tiempo y Productividad</h2>
+        </div>
+
+        <div class="beliefs-container">
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Nunca tengo suficiente tiempo</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Soy naturalmente perezoso/a</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo ser productivo/a sin estrés</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Siempre procrastino las cosas importantes</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">El tiempo se me escapa de las manos</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No sé priorizar correctamente</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Descansar es perder el tiempo</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Siempre llego tarde a todo</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo mantener hábitos positivos</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Mi productividad define mi valor</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No tengo disciplina personal</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Siempre me distraigo con facilidad</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo equilibrar todas mis responsabilidades</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">El tiempo perdido nunca se recupera</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Tengo que estar ocupado/a para ser valioso/a</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo decir no a las demandas de otros</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">Siempre subestimo cuánto tiempo necesito</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No merezco tiempo para mí mismo/a</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">La perfección requiere tiempo infinito</div>
+            </div>
+            <div class="belief-item">
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <div class="belief-text">No puedo cambiar mis patrones de tiempo</div>
+            </div>
+        </div>
+
+        <div class="new-belief-section">
+            <label class="new-belief-label">Nueva creencia que quiero integrar aquí:</label>
+            <input type="text" class="new-belief-input" placeholder="Escribe tu nueva creencia empoderada...">
+        </div>
+    </div>
+
+    <!-- Cierre inspirador -->
+    <div class="page">
+        <div class="closing">
+            <div class="closing-text">
+                "Reconocer tus creencias es el mapa, transformarlas es el camino. Ahora tienes las herramientas para
+                reescribir tu realidad."
+            </div>
+        </div>
+
+        <div class="notes-section">
+            <h3 class="notes-title">Notas Personales</h3>
+            <textarea class="notes-area"
+                placeholder="Escribe aquí tus reflexiones, insights y compromisos personales..."></textarea>
+        </div>
+
+        <div class="logo">
+            <div class="logo-text">Brújula Interior</div>
+        </div>
+    </div>
+
+    <script>
+        function toggleCheck(checkbox) {
+            checkbox.classList.toggle('checked');
+        }
+
+        // Auto-save functionality for inputs
+        document.addEventListener('DOMContentLoaded', function () {
+            const inputs = document.querySelectorAll('.new-belief-input, .notes-area');
+
+            inputs.forEach(input => {
+                const key = 'atlas_' + Array.from(inputs).indexOf(input);
+
+                // Load saved value
+                const saved = localStorage.getItem(key);
+                if (saved) {
+                    input.value = saved;
+                }
+
+                // Save on change
+                input.addEventListener('input', function () {
+                    localStorage.setItem(key, input.value);
+                });
+            });
+
+            // Load checked states
+            const checkboxes = document.querySelectorAll('.checkbox');
+            checkboxes.forEach((checkbox, index) => {
+                const key = 'atlas_check_' + index;
+                const saved = localStorage.getItem(key);
+                if (saved === 'true') {
+                    checkbox.classList.add('checked');
+                }
+
+                checkbox.addEventListener('click', function () {
+                    localStorage.setItem(key, checkbox.classList.contains('checked'));
+                });
+            });
+        });
+
+        // Print functionality
+        function printWorkbook() {
+            window.print();
+        }
+    </script>
+    <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'98a0355535d23bf3',t:'MTc1OTcwMTc5OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>

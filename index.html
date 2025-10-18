@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Bonos — Método RENACER</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Accede a tus bonos del Método RENACER">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Poppins:wght@300;400;500&display=swap"
+      rel="stylesheet">
+  <link rel="stylesheet" href="./shared.css">
+  <style>
+    :root {
+      --bg: #F7F5F3;
+      --paper: #FFFFFF;
+      --ink: #333;
+      --brand: #a99084;
+      --brand-2: #ecd5eb;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: clamp(16px, 4vw, 32px)
+    }
+
+    .hero {
+      display: grid;
+      gap: 16px;
+      align-items: center;
+      grid-template-columns: 1fr
+    }
+
+    .card {
+      background: var(--paper);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .06)
+    }
+
+    h1 {
+      font-family: Montserrat, sans-serif;
+      margin: 0 0 8px;
+      font-weight: 700;
+      color: var(--ink-2)
+    }
+
+    p {
+      margin: 0 0 16px
+    }
+
+    .grid {
+      display: grid;
+      gap: clamp(12px, 2.5vw, 16px);
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      margin-top: 16px
+    }
+
+    .btn {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--ink);
+      border: 1px solid #e7e4e0;
+      border-radius: 14px;
+      padding: 18px;
+      min-height: 44px;
+      background: linear-gradient(#fff, #faf9f7)
+    }
+
+    .btn strong {
+      font-family: Montserrat;
+      font-weight: 600
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, .06)
+    }
+
+    .tag {
+      font-size: 12px;
+      opacity: .8
+    }
+
+    footer {
+      opacity: .65;
+      font-size: 12px;
+      margin-top: 24px
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <section class="hero card">
+      <div>
+        <h1>Bonos del Método RENACER</h1>
+        <p>Accede a tus recursos extra: claridad, reprogramación y foco diario.</p>
+      </div>
+      <div class="grid">
+        <a class="btn" href="./Checklist de Claridad/index.html">
+          <strong>✅ Bono 1</strong>
+          <span class="tag">Checklist de claridad</span>
+        </a>
+        <a class="btn" href="./Guía de Afirmaciones Poderosas/index.html">
+          <strong>✅ Bono 2</strong>
+          <span class="tag">Guía de afirmaciones</span>
+        </a>
+        <a class="btn" href="./Atlas de creencias limitantes/index.html">
+          <strong>✅ Bono 3</strong>
+          <span class="tag">Atlas de creencias</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" viewport-fit=cover>
+    <title>Método RENACER - Guía de Afirmaciones Poderosas</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../shared.css">
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background: #FFFFFF;
+            color: #333333;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            page-break-after: always;
+            page-break-before: always;
+            position: relative;
+            padding: 10mm 25mm 30mm 25mm;
+            box-sizing: border-box;
+        }
+
+        .page:first-child {
+            page-break-before: auto;
+        }
+
+        /* TIPOGRAFÍA */
+        .main-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 28pt;
+            color: #A99084;
+            text-align: center;
+            margin: 0 0 15px 0;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 16pt;
+            color: #666666;
+            text-align: center;
+            margin: 0 0 30px 0;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 18pt;
+            color: #A99084;
+            margin: 30px 0 20px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .body-text {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+            font-size: 12pt;
+            color: #333333;
+            line-height: 1.7;
+            text-align: justify;
+        }
+
+        .instructions {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 300;
+            font-size: 11pt;
+            color: #666666;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        /* PORTADA */
+        .cover {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 100%;
+            background: linear-gradient(135deg, #F5F1ED 0%, #ECE9E8 100%);
+            position: relative;
+        }
+
+        .cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #A99084;
+        }
+
+        .cover-brand {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            font-size: 14pt;
+            color: #888888;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+        }
+
+        .cover-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 32pt;
+            color: #A99084;
+            margin: 0 0 20px 0;
+            line-height: 1.1;
+        }
+
+        .cover-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 18pt;
+            color: #666666;
+            margin: 0 0 40px 0;
+            line-height: 1.3;
+        }
+
+        .cover-quote {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+            font-size: 14pt;
+            color: #333333;
+            font-style: italic;
+            margin: 40px 0;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.7);
+            border-left: 4px solid #A99084;
+            border-radius: 0 10px 10px 0;
+            max-width: 500px;
+        }
+
+        .author-space {
+            margin-top: 60px;
+            padding: 20px;
+            border: 2px dashed #A99084;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12pt;
+            color: #666666;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        /* DIVISORES */
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent 0%, #A99084 50%, transparent 100%);
+            margin: 30px 0;
+        }
+
+        .wavy-divider {
+            height: 3px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10'%3E%3Cpath d='M0,5 Q25,0 50,5 T100,5' stroke='%23A99084' stroke-width='2' fill='none'/%3E%3C/svg%3E") repeat-x;
+            margin: 25px 0;
+        }
+
+        /* BLOQUES DE CONTENIDO */
+        .content-block {
+            background: #F5F1ED;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #A99084;
+        }
+
+        .exercise-block {
+            background: #ECE9E8;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #A99084;
+        }
+
+        .exercise-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 14pt;
+            color: #A99084;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0 0 15px 0;
+        }
+
+        /* AFIRMACIONES */
+        .affirmation {
+            background: #FFFFFF;
+            padding: 15px 20px;
+            margin: 10px 0;
+            border-radius: 25px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12pt;
+            font-weight: 500;
+            color: #333333;
+            box-shadow: 0 2px 8px rgba(169, 144, 132, 0.15);
+            border-left: 3px solid #A99084;
+            position: relative;
+        }
+
+
+        .affirmation-template {
+            background: #F5F1ED;
+            padding: 15px 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12pt;
+            color: #666666;
+            border: 2px dashed #A99084;
+            min-height: 30px;
+            display: flex;
+            align-items: center;
+        }
+
+        /* ÍNDICE */
+        .index {
+            background: #F5F1ED;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .index-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 18pt;
+            color: #A99084;
+            text-align: center;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .index ol {
+            font-family: 'Poppins', sans-serif;
+            font-size: 13pt;
+            line-height: 2.2;
+            max-width: 400px;
+            margin: 0 auto;
+            color: #333333;
+        }
+
+        .index li {
+            padding: 8px 0;
+            border-bottom: 1px dotted #A99084;
+            font-weight: 500;
+        }
+
+        /* NOTAS */
+        .notes-section {
+            background: #ECE9E8;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border: 1px solid #A99084;
+        }
+
+        .note-line {
+            border-bottom: 1px dotted #A99084;
+            margin: 15px 0;
+            padding-bottom: 12px;
+            min-height: 25px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 11pt;
+            color: #666666;
+        }
+
+        /* ELEMENTOS ESPECIALES */
+        .highlight-box {
+            background: linear-gradient(135deg, #A99084 0%, #8B7A6E 100%);
+            color: #FFFFFF;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .page-number {
+            position: absolute;
+            bottom: 15mm;
+            right: 25mm;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10pt;
+            color: #A99084;
+        }
+
+        .brand-footer {
+            position: absolute;
+            bottom: 15mm;
+            left: 25mm;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 9pt;
+            color: #888888;
+            letter-spacing: 1px;
+        }
+
+        /* RESPONSIVE */
+        @media print {
+            @page {
+                size: A4;
+                margin: 10mm 10mm 12mm 10mm;
+            }
+
+            body {
+                background: white;
+                margin: 0;
+                padding: 0;
+                -webkit-print-color-adjust: exact !important;
+                color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .page {
+                box-shadow: none;
+                margin: 0;
+                width: 100%;
+                min-height: auto;
+                page-break-after: always;
+                page-break-before: always;
+                page-break-inside: avoid;
+                position: relative;
+                padding: 10mm 18mm 25mm 18mm;
+                /* dejar espacio para footer */
+            }
+
+            /* La portada debe ocupar toda la hoja */
+            .page.cover {
+                height: calc(297mm - 10mm - 12mm);
+                min-height: auto;
+                padding: 12mm 18mm 18mm 18mm;
+                box-sizing: border-box;
+            }
+
+            .page:first-child {
+                page-break-before: auto;
+            }
+
+            .page:last-child {
+                page-break-after: auto;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact !important;
+                color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            /* Compactar espacios (no reducir demasiado el texto) */
+            .section-title {
+                font-size: 17pt;
+                margin: 16px 0 12px 0;
+            }
+
+            .body-text {
+                font-size: 11.5pt;
+            }
+
+            .exercise-title {
+                font-size: 12.5pt;
+            }
+
+            .instructions {
+                font-size: 10.5pt;
+            }
+
+            .wavy-divider {
+                margin: 14px 0;
+            }
+
+            .affirmation {
+                font-size: 11.5pt;
+                padding: 10px 14px;
+                margin: 6px 0;
+            }
+
+            .affirmation-template {
+                font-size: 11.5pt;
+                padding: 10px 14px;
+                margin: 6px 0;
+            }
+
+            .content-block {
+                padding: 16px;
+                margin: 12px 0;
+            }
+
+            .exercise-block {
+                padding: 14px;
+                margin: 12px 0;
+            }
+
+            .notes-section {
+                padding: 16px;
+                margin: 12px 0;
+            }
+
+            .note-line {
+                margin: 10px 0;
+                padding-bottom: 8px;
+            }
+
+            .brand-footer {
+                bottom: 10mm;
+            }
+
+            .page-number {
+                bottom: 10mm;
+            }
+
+            /* Evitar cortes internos */
+            .affirmation,
+            .exercise-block,
+            .content-block,
+            .notes-section,
+            .index {
+                page-break-inside: avoid;
+            }
+        }
+
+        .back-link {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            z-index: 9999;
+            display: inline-block;
+            padding: 8px 12px;
+            border: 1px solid #E0DDD8;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.98);
+            color: #000000;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .back-link:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        @media print {
+            .back-link {
+                display: none;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            .page {
+                width: 100%;
+                margin: 0;
+                padding: 20px;
+                min-height: auto;
+            }
+
+            .cover-title {
+                font-size: 24pt;
+            }
+
+            .main-title {
+                font-size: 22pt;
+            }
+        }
+
+        /* Responsive screen overrides (mantiene impresión A4 intacta) */
+        @media screen {
+            body {
+                background: var(--bg);
+                color: var(--ink);
+                padding-top: 56px;
+                /* espacio para el botón Volver fijo */
+            }
+
+            .page {
+                width: auto;
+                max-width: min(900px, 100% - 32px);
+                min-height: auto;
+                margin: 0 auto 20px;
+                padding: clamp(16px, 4vw, 40px);
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a class="back-link" href="../index.html" aria-label="Volver a Bonos">← Volver</a>
+    <!-- PORTADA -->
+    <div class="page cover">
+        <div class="cover-brand">BRÚJULA INTERIOR</div>
+
+        <div class="cover-title">MÉTODO RENACER</div>
+        <div class="cover-subtitle">Guía de Afirmaciones Poderosas</div>
+
+        <div class="wavy-divider"></div>
+
+        <div
+            style="font-family: 'Poppins', sans-serif; font-size: 16pt; color: #666666; margin: 20px 0; font-weight: 300;">
+            Reprograma tu mente • Reescribe tus creencias • Renace en tu mejor versión
+        </div>
+
+        <div class="cover-quote">
+            "Cada palabra que repito es una semilla de la realidad que estoy creando."
+        </div>
+
+        <div class="author-space">
+            <strong>Tu nombre aquí: ___________________________</strong>
+        </div>
+
+        <div class="brand-footer">BRÚJULA INTERIOR</div>
+    </div>
+
+    <!-- INTRODUCCIÓN -->
+    <div class="page">
+        <div class="section-title">Introducción</div>
+        <div class="wavy-divider"></div>
+
+        <div class="content-block">
+            <div class="body-text">
+                Las afirmaciones son declaraciones conscientes que reprograman tu sistema de creencias limitantes.
+                Cuando las repites con intención, emoción y acción alineada, entrenas a tu mente subconsciente para
+                reconocer oportunidades, tomar decisiones coherentes y sostener hábitos que te acercan a tu nueva
+                identidad.
+            </div>
+        </div>
+
+        <div class="exercise-block">
+            <div class="exercise-title">Cómo usar esta guía</div>
+            <div class="instructions">
+                • Elige 3 a 5 afirmaciones por área durante 21 días consecutivos<br>
+                • Repite en voz alta por la mañana (5 min) y por la noche (5 min)<br>
+                • Siente la emoción como si ya fuera tu realidad presente<br>
+                • Escríbelas a mano una vez al día para anclar la nueva identidad<br>
+                • Respira profundamente antes de repetirlas y visualiza escenas concretas<br>
+                • Refuerza con microacciones diarias coherentes con tus afirmaciones
+            </div>
+        </div>
+
+        <div class="notes-section">
+            <div class="exercise-title">Espacios para tu proceso</div>
+            <div class="note-line"><strong>Mi intención para los próximos 21 días:</strong></div>
+            <div class="note-line"></div>
+            <div class="note-line"><strong>Hábitos que acompañarán mis afirmaciones:</strong></div>
+            <div class="note-line"></div>
+            <div class="note-line"><strong>Evidencias de progreso que voy observando:</strong></div>
+            <div class="note-line"></div>
+        </div>
+
+        <div class="index">
+            <div class="index-title">Índice de Transformación</div>
+            <ol>
+                <li>Finanzas y Prosperidad</li>
+                <li>Relaciones Auténticas</li>
+                <li>Autoestima y Confianza</li>
+                <li>Salud y Vitalidad</li>
+                <li>Abundancia y Gratitud</li>
+                <li>Propósito y Visión</li>
+                <li>Afirmaciones Personalizables</li>
+                <li>Cierre Motivacional Método RENACER</li>
+            </ol>
+        </div>
+
+        <div class="brand-footer">BRÚJULA INTERIOR</div>
+
+    </div>
+
+    <!-- FINANZAS -->
+    <div class="page">
+        <div class="section-title">1. Finanzas y Prosperidad</div>
+        <div class="wavy-divider"></div>
+
+        <div class="affirmation">El dinero fluye hacia mí con facilidad, alegría y propósito claro.</div>
+        <div class="affirmation">Soy una persona responsable y consciente con cada peso que administro.</div>
+        <div class="affirmation">Mi trabajo, ideas y talentos únicos crean valor real y bien remunerado.</div>
+        <div class="affirmation">Tomo decisiones financieras claras, simples y alineadas con mi visión.</div>
+        <div class="affirmation">Atraigo oportunidades prósperas que multiplican mis ingresos naturalmente.</div>
+        <div class="affirmation">Cada día mejoro mi relación con el dinero y me siento en paz al recibirlo.</div>
+        <div class="affirmation">Me pago primero y honro mis metas financieras con disciplina amorosa.</div>
+        <div class="affirmation">Mis inversiones crecen de forma sostenible, segura y consciente.</div>
+        <div class="affirmation">Elijo abundancia, orden y claridad total en mi economía personal.</div>
+        <div class="affirmation">Estoy abierto/a a nuevas fuentes de ingresos que respetan mi bienestar.</div>
+        <div class="affirmation">Mi organización financiera refleja claridad, enfoque y crecimiento constante.</div>
+        <div class="affirmation">Me siento cómodo/a hablando de dinero y tomo decisiones con serenidad.</div>
+        <div class="affirmation">El valor que genero se traduce en ingresos que honran mi tiempo y talento.</div>
+        <div class="affirmation">Construyo reservas y patrimonios con paciencia, criterio y visión a largo plazo.
+        </div>
+        <div class="affirmation">El dinero es una herramienta a mi servicio para crear impacto y libertad.</div>
+
+
+        <div class="exercise-block">
+            <div class="exercise-title">Evidencias de prosperidad</div>
+            <div class="instructions">Anota las señales de abundancia que ya están ocurriendo en tu vida:</div>
+            <div class="note-line"></div>
+            <div class="note-line"></div>
+            <div class="note-line"></div>
+        </div>
+
+        <div class="brand-footer">BRÚJULA INTERIOR</div>
+
+    </div>
+
+    <!-- RELACIONES -->
+    <div class="page">
+        <div class="section-title">2. Relaciones Auténticas</div>
+        <div class="wavy-divider"></div>
+
+        <div class="affirmation">Atraigo relaciones auténticas, amorosas y de crecimiento mutuo.</div>
+        <div class="affirmation">Comunico mis necesidades con claridad, respeto y amor incondicional.</div>
+        <div class="affirmation">Establezco límites sanos que honran mi bienestar y el de otros.</div>
+        <div class="affirmation">Soy digno/a de amor incondicional y lo recibo con gratitud plena.</div>
+        <div class="affirmation">Perdono con facilidad y libero resentimientos que no me sirven.</div>
+        <div class="affirmation">Elijo rodearme de personas que celebran y apoyan mi crecimiento.</div>
+        <div class="affirmation">Doy y recibo apoyo emocional de forma equilibrada y natural.</div>
+        <div class="affirmation">Mis relaciones se basan en confianza, honestidad y respeto mutuo.</div>
+        <div class="affirmation">Soy un/a compañero/a amoroso/a, presente y completamente comprometido/a.</div>
+        <div class="affirmation">Cultivo conexiones profundas y significativas que nutren mi alma.</div>
+        <div class="affirmation">Expreso mi verdad con calma y escucho con presencia y respeto.</div>
+        <div class="affirmation">Elijo vínculos donde la vulnerabilidad es bienvenida y cuidada.</div>
+        <div class="affirmation">Merezco reciprocidad, lealtad y alegría en cada relación que construyo.</div>
+        <div class="affirmation">Mis límites claros facilitan relaciones más honestas y amorosas.</div>
+        <div class="affirmation">Agradezco a las personas que suman y me despido en paz de lo que no.</div>
+
+
+        <div class="exercise-block">
+            <div class="exercise-title">Relaciones que florecen</div>
+            <div class="instructions">Identifica las relaciones que están mejorando en tu vida:</div>
+            <div class="note-line"></div>
+            <div class="note-line"></div>
+            <div class="note-line"></div>
+        </div>
+
+        <div class="brand-footer">BRÚJULA INTERIOR</div>
+
+    </div>
+
+    <!-- AUTOESTIMA -->
+    <div class="page">
+        <div class="section-title">3. Autoestima y Confianza</div>
+        <div class="wavy-divider"></div>
+
+        <div class="affirmation">Me amo y me acepto completamente tal como soy en este momento.</div>
+        <div class="affirmation">Confío plenamente en mi sabiduría interior y mi capacidad de decidir.</div>
+        <div class="affirmation">Soy suficiente, valioso/a y merezco todo lo bueno que la vida ofrece.</div>
+        <div class="affirmation">Celebro mis logros y aprendo con compasión de cada experiencia.</div>
+        <div class="affirmation">Mi voz importa y tengo algo único y valioso que aportar al mundo.</div>
+        <div class="affirmation">Me trato con la misma bondad que ofrezco a mis seres queridos.</div>
+        <div class="affirmation">Soy resiliente, fuerte y capaz de superar cualquier desafío.</div>
+        <div class="affirmation">Mi autoestima crece cada día a través de acciones alineadas con mis valores.</div>
+        <div class="affirmation">Reconozco mis fortalezas únicas y las uso para crear impacto positivo.</div>
+        <div class="affirmation">Soy el/la protagonista de mi historia y escribo un final extraordinario.</div>
+        <div class="affirmation">Honro mis necesidades y me doy permiso de ocupar mi espacio.</div>
+        <div class="affirmation">Camino con postura, claridad y una voz que inspira confianza.</div>
+        <div class="affirmation">Mi disciplina nace del amor propio y sostiene mi mejor versión.</div>
+        <div class="affirmation">Acepto mis imperfecciones como parte de mi humanidad y aprendizaje.</div>
+        <div class="affirmation">Soy capaz de resultados extraordinarios con pasos coherentes cada día.</div>
+
+
+        <div class="exercise-block">
+            <div class="exercise-title">Momentos de fortaleza</div>
+            <div class="instructions">Recuerda situaciones donde demostraste tu valor y capacidad:</div>
+            <div class="note-line"></div>
+            <div class="note-line"></div>
+            <div class="note-line"></div>
+        </div>
+
+        <div class="brand-footer">BRÚJULA INTERIOR</div>
+
+    </div>
+
+    <!-- SALUD -->
+    <div class="page">
+        <div class="section-title">4. Salud y Vitalidad</div>
+        <div class="wavy-divider"></div>
+
+        <div class="affirmation">Mi cuerpo es mi templo sagrado y lo cuido con amor y respeto profundo.</div>
+        <div class="affirmation">Cada célula de mi ser vibra con salud perfecta, vitalidad y energía pura.</div>
+        <div class="affirmation">Elijo conscientemente alimentos que nutren mi cuerpo y elevan mi energía.</div>
+        <div class="affirmation">Disfruto del movimiento y mi cuerpo se fortalece y rejuvenece cada día.</div>
+        <div class="affirmation">Duermo profundamente y despierto renovado/a, lleno/a de vida y propósito.</div>
+        <div class="affirmation">Mi mente está en calma perfecta y mi corazón en paz absoluta.</div>
+        <div class="affirmation">Libero el estrés con facilidad natural y abrazo la serenidad completa.</div>
+        <div class="affirmation">Escucho atentamente las señales de mi cuerpo y respondo con sabiduría.</div>
+        <div class="affirmation">Irradio salud, bienestar y vitalidad en todo lo que hago y soy.</div>
+        <div class="affirmation">Mi sistema inmunológico es fuerte y me protege naturalmente siempre.</div>
+        <div class="affirmation">Me hidrato, me muevo y descanso de forma consciente y consistente.</div>
+        <div class="affirmation">Elijo hábitos simples que sostienen una energía estable y limpia.</div>
+        <div class="affirmation">Mi respiración es profunda, mi mente clara y mi corazón sereno.</div>
+        <div class="affirmation">Escucho mi ritmo interno y me doy tiempos de recuperación y cuidado.</div>
+        <div class="affirmation">Agradezco a mi cuerpo su sabiduría y lo honro con elecciones amorosas.</div>
+
+
+        <div class="exercise-block">
+            <div class="exercise-title">Hábitos saludables</div>
+            <div class="instructions">Lista los hábitos de bienestar que ya estás cultivando:</div>
+            <div class="note-line"></div>
+            <div class="note-line"></div>
+            <div class="note-line"></div>
+        </div>
+
+        <div class="brand-footer">BRÚJULA INTERIOR</div>
+
+    </div>
+
+    <!-- ABUNDANCIA -->
+    <div class="page">
+        <div class="section-title">5. Abundancia y Gratitud</div>
+        <div class="wavy-divider"></div>
+
+        <div class="affirmation">Vivo en un universo infinitamente abundante donde hay suficiente para todos.</div>
+        <div class="affirmation">Atraigo abundancia natural en todas las áreas importantes de mi vida.</div>
+        <div class="affirmation">Soy un imán poderoso para las oportunidades y la prosperidad genuina.</div>
+        <div class="affirmation">Doy con generosidad auténtica y recibo con gratitud profunda y humilde.</div>
+        <div class="affirmation">Mi mentalidad de abundancia crea realidades prósperas y sostenibles.</div>
+        <div class="affirmation">Celebro genuinamente el éxito de otros sabiendo que hay abundancia para todos.
+        </div>
+        <div class="affirmation">Mis pensamientos de abundancia se manifiestan rápidamente en mi realidad.</div>
+        <div class="affirmation">Estoy completamente abierto/a a recibir abundancia de formas inesperadas.</div>
+        <div class="affirmation">La abundancia fluye hacia mí desde múltiples fuentes diversas y prósperas.</div>
+        <div class="affirmation">La gratitud amplifica mi abundancia y abre nuevas puertas cada día.</div>
+        <div class="affirmation">Recibir es seguro para mí; merezco prosperidad en equilibrio y paz.</div>
+        <div class="affirmation">Comparto desde el desbordar y confío en el retorno multiplicado.</div>
+        <div class="affirmation">Mi entorno refleja belleza, oportunidades y cooperación genuina.</div>
+        <div class="affirmation">Celebro cada avance como evidencia del flujo abundante en mi vida.</div>
+
+
+        <div class="exercise-block">
+            <div class="exercise-title">Formas de abundancia</div>
+            <div class="instructions">Reconoce las diferentes formas de abundancia que ya experimentas:</div>
+            <div class="note-line"></div>
+            <div class="note-line"></div>
+            <div class="note-line"></div>
+        </div>
+
+        <div class="brand-footer">BRÚJULA INTERIOR</div>
+
+    </div>
+
+    <!-- PROPÓSITO -->
+    <div class="page">
+        <div class="section-title">6. Propósito y Visión</div>
+        <div class="wavy-divider"></div>
+
+        <div class="affirmation">Conozco claramente mi propósito y vivo completamente alineado/a con mi misión.
+        </div>
+        <div class="affirmation">Cada día me acerco más a la realización plena de mi visión de vida.</div>
+        <div class="affirmation">Mis talentos únicos sirven al bien mayor y crean impacto positivo duradero.</div>
+        <div class="affirmation">Tengo claridad cristalina sobre mis metas y tomo acción consistente diaria.</div>
+        <div class="affirmation">Mi trabajo es una expresión auténtica de mi propósito y pasión más profunda.</div>
+        <div class="affirmation">Inspiro naturalmente a otros a través de mi ejemplo y autenticidad genuina.</div>
+        <div class="affirmation">Confío completamente en el proceso y permito que mi visión se despliegue.</div>
+        <div class="affirmation">Soy un/a agente poderoso/a de cambio positivo en mi comunidad y el mundo.</div>
+        <div class="affirmation">Mi legado será de amor incondicional, servicio generoso y transformación profunda.
+        </div>
+        <div class="affirmation">Vivo con intención clara y cada acción tiene significado y propósito profundo.
+        </div>
+        <div class="affirmation">Mi agenda y mis acciones diarias honran lo que realmente importa.</div>
+        <div class="affirmation">Conecto mis metas con servicio, creatividad y significado profundo.</div>
+        <div class="affirmation">Hago espacio para lo esencial y suelto lo que no suma a mi misión.</div>
+        <div class="affirmation">Cada proyecto es una oportunidad de aprender, servir y crecer.</div>
+        <div class="affirmation">La claridad guía mis decisiones y mi visión se vuelve tangible.</div>
+
+
+        <div class="exercise-block">
+            <div class="exercise-title">Pasos hacia mi visión</div>
+            <div class="instructions">Anota las acciones concretas que estás tomando hacia tu propósito:</div>
+            <div class="note-line"></div>
+            <div class="note-line"></div>
+            <div class="note-line"></div>
+        </div>
+
+        <div class="brand-footer">BRÚJULA INTERIOR</div>
+
+    </div>
+
+    <!-- PERSONALIZABLES -->
+    <div class="page">
+        <div class="section-title">7. Afirmaciones Personalizables</div>
+        <div class="wavy-divider"></div>
+
+        <div class="content-block">
+            <div class="exercise-title">Crea tus afirmaciones únicas</div>
+            <div class="instructions">
+                Usa estas plantillas para crear afirmaciones específicas para tus metas y sueños únicos.
+                Recuerda usar tiempo presente, lenguaje positivo y emociones elevadas.
+            </div>
+        </div>
+
+        <div class="affirmation-template">Yo merezco _________________ y estoy listo/a para recibirlo en mi vida.
+        </div>
+        <div class="affirmation-template">Cada día me siento más _________________ y _________________.</div>
+        <div class="affirmation-template">Mi _________________ crece naturalmente porque _________________.</div>
+        <div class="affirmation-template">Soy capaz de _________________ con facilidad y _________________.</div>
+        <div class="affirmation-template">Atraigo _________________ porque vibro en la frecuencia de
+            _________________.</div>
+        <div class="affirmation-template">Mi nueva identidad es _________________ y actúo desde este lugar.</div>
+        <div class="affirmation-template">Elijo _________________ en lugar de _________________ cada día.</div>
+
+        <div class="exercise-block">
+            <div class="exercise-title">Mis afirmaciones personales</div>
+            <div class="note-line"></div>
+            <div class="note-line"></div>
+            <div class="note-line"></div>
+            <div class="note-line"></div>
+        </div>
+
+        <div class="brand-footer">BRÚJULA INTERIOR</div>
+
+    </div>
+
+    <!-- CIERRE -->
+    <div class="page">
+        <div class="section-title">8. Cierre Motivacional</div>
+        <div class="wavy-divider"></div>
+
+        <div class="highlight-box">
+            <div style="font-family: 'Montserrat', sans-serif; font-size: 20pt; font-weight: 600; margin-bottom: 20px;">
+                ¡Has Iniciado tu Transformación!
+            </div>
+            <div style="font-size: 14pt; line-height: 1.6;">
+                Cada afirmación que pronuncias es un acto de fe en tu potencial infinito.<br>
+                Cada repetición es una semilla plantada en el jardín de tu nueva realidad.
+            </div>
+        </div>
+
+        <div class="content-block">
+            <div class="exercise-title">Recuerda el Método RENACER</div>
+            <div style="font-family: 'Poppins', sans-serif; font-size: 13pt; line-height: 2; color: #333333;">
+                <strong style="color: #A99084;">R</strong>epite con intención consciente y propósito claro<br>
+                <strong style="color: #A99084;">E</strong>motiva cada palabra con sentimiento auténtico<br>
+                <strong style="color: #A99084;">N</strong>utre con acción coherente y consistente<br>
+                <strong style="color: #A99084;">A</strong>linea completamente con tu visión de vida<br>
+                <strong style="color: #A99084;">C</strong>rea consistencia diaria en tu práctica<br>
+                <strong style="color: #A99084;">E</strong>xperimenta la transformación profunda<br>
+                <strong style="color: #A99084;">R</strong>enace en tu versión más auténtica y poderosa
+            </div>
+        </div>
+
+        <div class="notes-section">
+            <div class="exercise-title">Mi compromiso de transformación</div>
+            <div class="note-line"><strong>Fecha de inicio de mi práctica:</strong></div>
+            <div class="note-line"><strong>Mi afirmación más poderosa:</strong></div>
+            <div class="note-line"></div>
+            <div class="note-line"><strong>En 21 días habré logrado:</strong></div>
+            <div class="note-line"></div>
+            <div class="note-line"><strong>Mi nueva identidad es:</strong></div>
+            <div class="note-line"></div>
+        </div>
+
+        <div
+            style="text-align: center; margin-top: 40px; font-family: 'Poppins', sans-serif; font-size: 14pt; color: #A99084; font-style: italic; font-weight: 500;">
+            "Tu nueva vida te está esperando.<br>Solo tienes que decidir renacer."
+        </div>
+
+        <div class="brand-footer">BRÚJULA INTERIOR</div>
+
+    </div>
+    <script src="editable-persist.js"></script>
+    <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'989fa94f84c10ce3',t:'MTc1OTY5NjA2NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>
